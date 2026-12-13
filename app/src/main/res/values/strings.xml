@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Holy Word</string>
+    <string name="brand_title">HOLY WORD</string>
+    <string name="brand_tagline">Your Daily Connection with God\'s Word.</string>
+    <string name="login_placeholder">Enter your name</string>
+    <string name="login_enter">ENTER</string>
+    <string name="login_local_note">Saved locally on your device</string>
+    <string name="verse_of_the_day">VERSE OF THE DAY</string>
+    <string name="old_testament">OLD TESTAMENT</string>
+    <string name="new_testament">NEW TESTAMENT</string>
+    <string name="developers_title">DEVELOPERS</string>
+    <string name="developer_name">JM Cruz</string>
+    <string name="developer_role">Lead Creator &amp; Developer</string>
+    <string name="ai_disclaimer_label">AI-Generated Reflection &amp; Study</string>
+    <string name="scripture_verified_label">Verified Holy Scripture</string>
+    <string name="profile_title">Profile</string>
+    <string name="settings_title">Settings</string>
+    <string name="bible_library_title">Holy Bible</string>
+    <string name="daily_gospel_title">Daily Gospel</string>
+    <string name="ai_assistant_title">Bible Assistant</string>
+    <string name="commentary_attribution">Tyndale Open Study Notes · 2022 · CC BY-SA 4.0 ·\nCross refs: TSK 1836 · OpenBible.info CC BY 4.0</string>
+</resources>

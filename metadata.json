@@ -1,0 +1,6 @@
+{
+  "name": "Holy Word",
+  "description": "AI-powered Christian Bible application with all 66 books, Daily Gospel, and Scripture assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
