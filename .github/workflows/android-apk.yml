@@ -1,19 +1,22 @@
-
 name: Build Holy Word APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     name: Build Android APK
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -25,35 +28,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK Packages
-        shell: bash
-        run: |
-          set -e
-
-          echo "Installing Android SDK packages..."
-
-          sdkmanager --licenses
-
-          sdkmanager \
-            "platform-tools" \
-            "platforms;android-36" \
-            "build-tools;36.0.0"
-
-      - name: Create Debug Keystore
-        shell: bash
-        run: |
-          keytool -genkeypair -v \
-            -keystore debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
 
       - name: Grant Gradle Permission
         run: chmod +x gradlew
@@ -62,16 +43,9 @@ jobs:
         run: ./gradlew :app:assembleDebug --stacktrace
 
       - name: Verify APK
-        shell: bash
         run: |
           APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-
-          if [ ! -f "$APK_PATH" ]; then
-            echo "ERROR: APK was not generated."
-            exit 1
-          fi
-
-          echo "APK successfully generated:"
+          test -f "$APK_PATH" || { echo "ERROR: APK was not generated."; exit 1; }
           ls -lh "$APK_PATH"
 
       - name: Upload Holy Word APK
